@@ -4,7 +4,7 @@ class time_type(Enum):
     YEAR = "year"
     MONTH = "month"
 
-class data_types(Enum):
+class constant_data_types(Enum):
     OIL_DATA = "oil_data"
     WEATHER_DATA = "weather_data"
 
@@ -17,42 +17,48 @@ class data_types(Enum):
     WAVG = "wavg" # average wind
     PUSD = "pusd" # oil price in usd
 
-class simulation_types(Enum):
+class simulation_key_types(Enum):
+    "The simulation key classes that represent the type of multiple data types"
+    SOLAR = "solar"
+    
+class simulation_value_types(Enum):
+    "The type of each possible data point for a specific type of those"
     SOLAR_OUTPUT = "solar output"
+    SOLAR_FARMS = "solar farms"
 
 # data_type, path, date-format, seperator -> csv filename, data field type, collum name
-csv_field_config: dict[tuple[data_types, str, str, str], dict[str, dict[data_types, str]]] = {
-    (data_types.WEATHER_DATA, "./src/ems/data/wetterdaten", r"%d.%m.%Y", ";"): {
-        "City_Wetter_2012.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2013.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2014.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2015.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2016.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2017.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2018.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2019.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2020.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2021.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2022.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2023.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "City_Wetter_2024.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
+csv_field_config: dict[tuple[constant_data_types, str, str, str], dict[str, dict[constant_data_types, str]]] = {
+    (constant_data_types.WEATHER_DATA, "./src/ems/data/wetterdaten", r"%d.%m.%Y", ";"): {
+        "City_Wetter_2012.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2013.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2014.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2015.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2016.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2017.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2018.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2019.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2020.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2021.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2022.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2023.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "City_Wetter_2024.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
 
-        "Universität_Wetter_2012.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2013.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2014.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2015.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2016.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2017.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2018.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2019.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2020.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2021.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2022.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2023.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
-        "Universität_Wetter_2024.csv": { data_types.DATE: "Datum", data_types.TAVG: "Tmit", data_types.WAVG: "Rges", data_types.SSUM: "Sges"},
+        "Universität_Wetter_2012.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2013.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2014.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2015.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2016.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2017.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2018.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2019.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2020.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2021.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2022.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2023.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
+        "Universität_Wetter_2024.csv": { constant_data_types.DATE: "Datum", constant_data_types.TAVG: "Tmit", constant_data_types.WAVG: "Rges", constant_data_types.SSUM: "Sges"},
     },
-    (data_types.OIL_DATA, "./src/ems/data/oil-prices", r"%Y-%m-%d", ","): {
-        "brent-daily.csv": {data_types.DATE: "Date", data_types.PUSD: "Price"},
-        "wti-daily.csv": {data_types.DATE: "Date", data_types.PUSD: "Price"}
+    (constant_data_types.OIL_DATA, "./src/ems/data/oil-prices", r"%Y-%m-%d", ","): {
+        "brent-daily.csv": {constant_data_types.DATE: "Date", constant_data_types.PUSD: "Price"},
+        "wti-daily.csv": {constant_data_types.DATE: "Date", constant_data_types.PUSD: "Price"}
     }
 }
