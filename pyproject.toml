@@ -22,6 +22,8 @@ dev-dependencies = []
 
 [tool.rye.scripts]
 main = "python -m src.ems.main"
+ems = "python -m src.ems.ems"
+simulation = "python -m src.ems.simulation"
 db  = "rye run python -m ems.database.crud"
 dataloader = "rye run python -m ems.data_loader"
 plot = "python -m src.ems.ploting"

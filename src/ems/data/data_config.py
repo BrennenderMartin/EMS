@@ -17,12 +17,9 @@ class constant_data_types(Enum):
     WAVG = "wavg" # average wind
     PUSD = "pusd" # oil price in usd
 
-class simulation_key_types(Enum):
-    "The simulation key classes that represent the type of multiple data types"
-    SOLAR = "solar"
     
-class simulation_value_types(Enum):
-    "The type of each possible data point for a specific type of those"
+class simulation_data_types(Enum):
+    "The type of each possible data point in simulation"
     SOLAR_OUTPUT = "solar output"
     SOLAR_FARMS = "solar farms"
 

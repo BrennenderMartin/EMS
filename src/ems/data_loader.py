@@ -2,8 +2,12 @@ from collections import defaultdict
 from ems.database.crud import (
     add_oil_entry,
     add_weather_entry,
+
     get_oil_entry,
-    get_weather_entry
+    get_weather_entry,
+
+    oil_entry_exists,
+    weather_entry_exists
 )
 from pandas import (
     DataFrame,
@@ -31,6 +35,12 @@ class DataLoader:
         curr_date = datetime(year=self.start_date[time_type.YEAR], month=self.start_date[time_type.MONTH], day=1)
         stats_count: int = 0
         while curr_date != datetime(year=self.end_date[time_type.YEAR], month=self.end_date[time_type.MONTH], day=1):
+
+            #! Better readability
+            # check if already exists, if yes, advance date and skip
+            if (oil_entry_exists(timestamp={time_type.YEAR:curr_date.year, time_type.MONTH:curr_date.month}) and
+                weather_entry_exists(timestamp={time_type.YEAR:curr_date.year, time_type.MONTH:curr_date.month})): curr_date = curr_date + relativedelta(months=1); continue
+            
             extracted: dict[constant_data_types, dict[datetime, dict[constant_data_types, list[float]]]] = defaultdict(
                 lambda: defaultdict(lambda: defaultdict(list))
             )
