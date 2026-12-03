@@ -4,6 +4,7 @@ from ems.data.data_config import (
     simulation_data_types
 )
 from ems.data_loader import DataLoader
+from ems.utils import standardized_output, call_logger
 
 class Simulator:
     def __init__(self, dataloader_instance: DataLoader):
@@ -15,11 +16,14 @@ class Simulator:
             simulation_data_types.SOLAR_OUTPUT: 0
         }
 
+    @call_logger
     def set_value(self, datapoint: simulation_data_types, value: int | float) -> bool:
         "type: type of datapoint group (fe. solar), datapoint: type of datapoint within group"
         self.data[datapoint] = value
         return True
 
+    @standardized_output
+    @call_logger
     def calc_solar_output(self) -> float: 
         "Output in megawatt"
         # Precheck if data points exist, if not return 0

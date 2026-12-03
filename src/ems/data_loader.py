@@ -24,12 +24,14 @@ from ems.data.data_config import (
     csv_field_config,
     time_type
 )
+from ems.utils import call_logger
 
 class DataLoader:
     def __init__(self, start_date: dict[time_type, int], end_date: dict[time_type, int]) -> None:
         self.start_date = start_date
         self.end_date = end_date
 
+    @call_logger
     def load_to_database(self) -> bool:
         print(f"{self.start_date[time_type.MONTH]}.{self.start_date[time_type.YEAR]} -> {self.end_date[time_type.MONTH]}.{self.end_date[time_type.YEAR]}", end=" ")
         curr_date = datetime(year=self.start_date[time_type.YEAR], month=self.start_date[time_type.MONTH], day=1)
@@ -83,6 +85,7 @@ class DataLoader:
         print(f"finished with {stats_count} rows used")
         return True
 
+    @call_logger
     def get_data_for_date(self, date: dict[time_type, int]) -> dict[constant_data_types, dict[constant_data_types, float | None]]:
         oil_data, weather_data = get_oil_entry(date), get_weather_entry(date)
         return {
