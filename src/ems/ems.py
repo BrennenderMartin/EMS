@@ -5,6 +5,7 @@ from ems.data.data_config import (
     time_type,
     simulation_data_types
 )
+import customtkinter as ctk
 
 dataloader = DataLoader(
     start_date={time_type.YEAR: 2012, time_type.MONTH: 1},
@@ -14,7 +15,9 @@ dataloader.load_to_database()
 simulation = Simulator(dataloader_instance=dataloader)
 simulation.set_value(datapoint=simulation_data_types.SOLAR_FARMS, value=100)
 
-print(simulation.calc_solar_output())
+simulation.update()
 
 print(simulation.curr_sim_date)
-print(simulation.curr_state_constants)
+print(simulation.data[simulation_data_types.SOLAR_OUTPUT])
+
+ctk.run_showroom()
