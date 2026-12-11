@@ -15,10 +15,18 @@ if __name__ == "__main__":
     dataloader.load_to_database()
     simulation = Simulator(dataloader_instance=dataloader)
     simulation.set_value(datapoint=simulation_data_types.SOLAR_FARMS, value=100)
+    simulation.set_value(datapoint=simulation_data_types.WIND_TRUBINE_FARMS, value=100000)
 
     simulation.update()
 
     print(simulation.curr_sim_date)
     print(simulation.data[simulation_data_types.SOLAR_OUTPUT])
+    print(simulation.data[simulation_data_types.WIND_TURBINE_OUTPUT])
+    simulation.advance()
+    simulation.advance()
+
+    print(simulation.curr_sim_date)
+    print(simulation.data[simulation_data_types.SOLAR_OUTPUT])
+    print(simulation.data[simulation_data_types.WIND_TURBINE_OUTPUT])
 
     #ctk.run_showroom()

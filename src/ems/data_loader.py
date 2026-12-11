@@ -86,17 +86,16 @@ class DataLoader:
         print(f"finished with {stats_count} rows used")
         return True
 
-    @call_logger
     def get_data_for_date(self, date: dict[time_type, int]) -> dict[constant_data_types, dict[constant_data_types, float | None]]:
         oil_data, weather_data = get_oil_entry(date), get_weather_entry(date)
         return {
             constant_data_types.OIL_DATA: {
-                constant_data_types.PUSD: oil_data.pUSD
+                constant_data_types.PUSD: oil_data.pUSD if oil_data else 0
             },
             constant_data_types.WEATHER_DATA: {
-                constant_data_types.WAVG: weather_data.wAvg,
-                constant_data_types.TAVG: weather_data.tAvg,
-                constant_data_types.SSUM: weather_data.sSum
+                constant_data_types.WAVG: weather_data.wAvg if weather_data else 0,
+                constant_data_types.TAVG: weather_data.tAvg if weather_data else 0,
+                constant_data_types.SSUM: weather_data.sSum if weather_data else 0
             }
         }
 
