@@ -6,6 +6,8 @@ from ems.data.data_config import (
 from ems.data_loader import DataLoader
 from ems.utils import standardized_output, call_logger
 from collections.abc import Callable
+from datetime import datetime
+from dateutil.relativedelta import relativedelta
 
 type update_func = Callable[[], float | int]
 
@@ -15,6 +17,7 @@ class Simulator:
         self.curr_sim_date: dict[time_type, int] = self.dataloader.start_date
         self.func_to_update: dict[simulation_data_types, update_func] = {
             simulation_data_types.SOLAR_OUTPUT: self.calc_solar_output,
+            simulation_data_types.WIND_TURBINE_OUTPUT: self.calc_wind_turbine_output
         }
 
         self.curr_state_constants: dict[constant_data_types, dict[constant_data_types, float | None]] = self.dataloader.get_data_for_date(self.curr_sim_date)
@@ -34,8 +37,29 @@ class Simulator:
         if not self.data.get(simulation_data_types.SOLAR_FARMS) or not self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM]: return 0
         return (325.000 * self.data[simulation_data_types.SOLAR_FARMS]) * (0.291 * self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM]) # type: ignore because check if data point is not none beforehand
 
+    @standardized_output
+    @call_logger
+    def calc_wind_turbine_output(self) -> float: 
+        "Output in megawatt"
+        # Precheck if data points exist, if not return 0
+        if not self.data.get(simulation_data_types.WIND_TRUBINE_FARMS) or not self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG]: return 0
+        wind_on_tubine: float = self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG] * (100/10)**0.54 # type: ignore
+        print(wind_on_tubine)
+        return (7 * self.data[simulation_data_types.WIND_TRUBINE_FARMS]) * min(2.5, 0.0000434 * wind_on_tubine) # type: ignore because check beforehand
+
     def update(self) -> bool:
         for value_to_update, update_func in self.func_to_update.items():
             self.set_value(datapoint=value_to_update, value=update_func())
+
+        return True
+
+    def advance(self, to_date: dict[time_type, int] | None = None) -> bool:
+        if to_date: self.curr_sim_date = to_date
+        else: 
+            new_sim_date: datetime = datetime(year=self.curr_sim_date[time_type.YEAR], month=self.curr_sim_date[time_type.MONTH], day=1) + relativedelta(month=1)
+            self.curr_sim_date = {time_type.YEAR: new_sim_date.year, time_type.MONTH: new_sim_date.month}
+
+        self.curr_state_constants = self.dataloader.get_data_for_date(date=self.curr_sim_date)
+        self.update()
 
         return True

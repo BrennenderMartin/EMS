@@ -60,7 +60,8 @@ class DataLoader:
                     match data_type:
                         case constant_data_types.WEATHER_DATA:
                             for weather_data_type in [constant_data_types.SSUM, constant_data_types.TAVG, constant_data_types.WAVG]:
-                                extracted[data_type][curr_date][weather_data_type].append(round(to_numeric(sel_rows[field_data[weather_data_type]].str.replace(",", "."), errors="coerce").mean(), 2))
+                                values = sel_rows[field_data[weather_data_type]].astype(str).str.replace(",", ".", regex=False)
+                                extracted[data_type][curr_date][weather_data_type].append(round(to_numeric(values, errors="coerce").mean(), 2))
                         case constant_data_types.OIL_DATA:
                             extracted[data_type][curr_date][constant_data_types.PUSD].append(round(sel_rows[field_data[constant_data_types.PUSD]].mean(), 2))
 

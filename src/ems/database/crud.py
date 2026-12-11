@@ -39,13 +39,15 @@ def add_oil_entry(timestamp: dict[time_type, int], pUSD: float) -> OilData | Non
         pUSD=pUSD
     )
 
-def get_weather_entry(timestamp: dict[time_type, int]) -> WeatherData:
+def get_weather_entry(timestamp: dict[time_type, int]) -> WeatherData | None:
+    if not weather_entry_exists(timestamp=timestamp): return None
     return WeatherData.get( # type: ignore
         WeatherData.timestamp.year == timestamp[time_type.YEAR], # type:ignore
         WeatherData.timestamp.month == timestamp[time_type.MONTH] # type: ignore
     )
 
-def get_oil_entry(timestamp: dict[time_type, int]) -> OilData:
+def get_oil_entry(timestamp: dict[time_type, int]) -> OilData | None:
+    if not oil_entry_exists(timestamp=timestamp): return None
     return OilData.get( # type: ignore
         OilData.timestamp.year == timestamp[time_type.YEAR], # type: ignore
         OilData.timestamp.month == timestamp[time_type.MONTH] # type: ignore
@@ -54,5 +56,4 @@ def get_oil_entry(timestamp: dict[time_type, int]) -> OilData:
 
 if __name__ == "__main__":
     add_weather_entry(timestamp={time_type.YEAR: 2026, time_type.MONTH: 5}, tAvg=5.2, sSum=6.3, wAvg=4.6)
-    print(get_weather_entry(timestamp={time_type.YEAR: 2026, time_type.MONTH: 5}).wAvg)
 
