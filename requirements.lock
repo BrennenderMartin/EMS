@@ -10,8 +10,14 @@
 #   universal: false
 
 -e file:.
+customtkinter==6.0.0
+    # via ems
+darkdetect==0.8.0
+    # via customtkinter
 numpy==2.5.4
     # via pandas
+packaging==26.4
+    # via customtkinter
 pandas==3.1.1
     # via ems
 peewee==4.5.3
