@@ -3,7 +3,8 @@ name = "ems"
 version = "0.1.0"
 description = "Add your description here"
 authors = [
-    { name = "Mattis Jung", email = "mattis2612@outlook.de" }
+    { name = "Mattis Jung", email = "mattis2612@outlook.de" },
+    { name = "Luis Schuimer", email = "85784931+LuisSchuimer@users.noreply.github.com" }
 ]
 dependencies = [
     "pandas>=3.1.1",
@@ -22,7 +23,7 @@ managed = true
 dev-dependencies = []
 
 [tool.rye.scripts]
-main = "python -m src.ems.main"
+ctk = "python -m src.ems.ctk"
 ems = "python -m src.ems.ems"
 simulation = "python -m src.ems.simulation"
 db  = "rye run python -m ems.database.crud"
