@@ -98,8 +98,3 @@ class DataLoader:
                 constant_data_types.SSUM: weather_data.sSum if weather_data else 0
             }
         }
-
-
-if __name__ == "__main__":
-    dataloader = DataLoader(start_date={time_type.YEAR: 2015, time_type.MONTH: 1}, end_date={time_type.YEAR: 2024, time_type.MONTH: 12})
-    dataloader.load_to_database()
