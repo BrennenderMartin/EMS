@@ -17,16 +17,10 @@ if __name__ == "__main__":
     simulation.set_value(datapoint=simulation_data_types.SOLAR_FARMS, value=100)
     simulation.set_value(datapoint=simulation_data_types.WIND_TRUBINE_FARMS, value=100000)
 
-    simulation.update()
+    for i in range(150):
+        print(simulation.curr_sim_date)
+        print(simulation.get_data_value(datapoint=simulation_data_types.SOLAR_OUTPUT))
+        print(simulation.get_data_value(datapoint=simulation_data_types.WIND_TURBINE_OUTPUT))
+        simulation.advance()
 
-    print(simulation.curr_sim_date)
-    print(simulation.data[simulation_data_types.SOLAR_OUTPUT])
-    print(simulation.data[simulation_data_types.WIND_TURBINE_OUTPUT])
-    simulation.advance()
-    simulation.advance()
-
-    print(simulation.curr_sim_date)
-    print(simulation.data[simulation_data_types.SOLAR_OUTPUT])
-    print(simulation.data[simulation_data_types.WIND_TURBINE_OUTPUT])
-
-    #ctk.run_showroom()
+        #ctk.run_showroom()

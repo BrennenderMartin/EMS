@@ -86,8 +86,8 @@ class DataLoader:
         print(f"finished with {stats_count} rows used")
         return True
 
-    def get_data_for_date(self, date: dict[time_type, int]) -> dict[constant_data_types, dict[constant_data_types, float | None]]:
-        oil_data, weather_data = get_oil_entry(date), get_weather_entry(date)
+    def get_data_for_date(self, date: datetime) -> dict[constant_data_types, dict[constant_data_types, float | None]]:
+        oil_data, weather_data = get_oil_entry({time_type.YEAR: date.year, time_type.MONTH: date.month}), get_weather_entry({time_type.YEAR: date.year, time_type.MONTH: date.month})
         return {
             constant_data_types.OIL_DATA: {
                 constant_data_types.PUSD: oil_data.pUSD if oil_data else 0
