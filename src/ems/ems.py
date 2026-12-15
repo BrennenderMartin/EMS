@@ -3,7 +3,8 @@ from ems.simulation import Simulator
 
 from ems.data.data_config import (
     time_type,
-    simulation_data_types
+    simulation_data_types,
+    constant_data_types
 )
 import customtkinter as ctk # type: ignore
 
@@ -18,10 +19,9 @@ if __name__ == "__main__":
     simulation.set_value(datapoint=simulation_data_types.WIND_TRUBINE_FARMS, value=100000)
     simulation.update_values()
 
-    for i in range(5):
+    for i in range(32):
         print(simulation.curr_sim_date)
-        print(simulation.get_data_value(datapoint=simulation_data_types.SOLAR_OUTPUT))
-        print(simulation.get_data_value(datapoint=simulation_data_types.WIND_TURBINE_OUTPUT))
+        print(simulation.curr_state_constants[constant_data_types.OIL_DATA][constant_data_types.PUSD])
         simulation.advance()
 
         #ctk.run_showroom()
