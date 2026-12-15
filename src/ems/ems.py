@@ -16,8 +16,9 @@ if __name__ == "__main__":
     simulation = Simulator(dataloader_instance=dataloader)
     simulation.set_value(datapoint=simulation_data_types.SOLAR_FARMS, value=100)
     simulation.set_value(datapoint=simulation_data_types.WIND_TRUBINE_FARMS, value=100000)
+    simulation.update_values()
 
-    for i in range(150):
+    for i in range(5):
         print(simulation.curr_sim_date)
         print(simulation.get_data_value(datapoint=simulation_data_types.SOLAR_OUTPUT))
         print(simulation.get_data_value(datapoint=simulation_data_types.WIND_TURBINE_OUTPUT))
