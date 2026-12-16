@@ -48,7 +48,6 @@ class Simulator:
     def update_values(self) -> bool:
         for value_to_update, update_func in self.func_to_update.items():
             self.set_value(datapoint=value_to_update, value=update_func())
-
         return True
 
     def advance(self, to_date: datetime | None = None) -> bool:

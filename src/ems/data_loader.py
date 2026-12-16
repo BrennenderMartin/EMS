@@ -17,6 +17,7 @@ from pandas import (
     to_numeric
 )
 from datetime import datetime
+from calendar import monthrange
 from dateutil.relativedelta import relativedelta
 
 from ems.data.data_config import (
@@ -87,14 +88,29 @@ class DataLoader:
         return True
 
     def get_data_for_date(self, date: datetime) -> dict[constant_data_types, dict[constant_data_types, float | None]]:
-        oil_data, weather_data = get_oil_entry({time_type.YEAR: date.year, time_type.MONTH: date.month}), get_weather_entry({time_type.YEAR: date.year, time_type.MONTH: date.month})
+        this_oil_data, this_weather_data = get_oil_entry({time_type.YEAR: date.year, time_type.MONTH: date.month}), get_weather_entry({time_type.YEAR: date.year, time_type.MONTH: date.month})
+        next_date = date + relativedelta(months=1)
+        next_oil_data, next_weather_data = get_oil_entry({time_type.YEAR: next_date.year, time_type.MONTH: next_date.month}), get_weather_entry({time_type.YEAR: next_date.year, time_type.MONTH: next_date.month})
+        if None in [this_oil_data, this_weather_data, next_oil_data, next_weather_data]: return {
+            constant_data_types.OIL_DATA: {
+                constant_data_types.PUSD: 0
+            },
+                constant_data_types.WEATHER_DATA: {
+                constant_data_types.WAVG: 0,
+                constant_data_types.TAVG: 0,
+                constant_data_types.SSUM: 0
+            }
+        }
+        max_days = monthrange(year=date.year, month=date.month)[1]
+
+        # linear regression between this and next month
         return {
             constant_data_types.OIL_DATA: {
-                constant_data_types.PUSD: oil_data.pUSD if oil_data else 0
+                constant_data_types.PUSD: round((next_oil_data.pUSD - this_oil_data.pUSD / 1 - 0) * ((1 / max_days) * (date.day - 1)) + this_oil_data.pUSD, 5) # type: ignore because cannot be None
             },
             constant_data_types.WEATHER_DATA: {
-                constant_data_types.WAVG: weather_data.wAvg if weather_data else 0,
-                constant_data_types.TAVG: weather_data.tAvg if weather_data else 0,
-                constant_data_types.SSUM: weather_data.sSum if weather_data else 0
+                constant_data_types.WAVG: round((next_weather_data.wAvg - this_weather_data.wAvg / 1 - 0) * ((1 / max_days) * (date.day - 1)) + this_weather_data.wAvg, 5), # type: ignore because cannot be None
+                constant_data_types.TAVG: round((next_weather_data.tAvg - this_weather_data.tAvg / 1 - 0) * ((1 / max_days) * (date.day - 1)) + this_weather_data.tAvg, 5), # type: ignore because cannot be None
+                constant_data_types.SSUM: round((next_weather_data.sSum - this_weather_data.sSum / 1 - 0) * ((1 / max_days) * (date.day - 1)) + this_weather_data.sSum, 5) # type: ignore because cannot be None
             }
         }
