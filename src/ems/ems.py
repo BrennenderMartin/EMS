@@ -1,5 +1,6 @@
 from ems.data_loader import DataLoader
 from ems.simulation import Simulator
+from datetime import datetime
 
 from ems.data.data_config import (
     time_type,
@@ -17,11 +18,9 @@ if __name__ == "__main__":
     simulation = Simulator(dataloader_instance=dataloader)
     simulation.set_value(datapoint=simulation_data_types.SOLAR_FARMS, value=100)
     simulation.set_value(datapoint=simulation_data_types.WIND_TRUBINE_FARMS, value=100000)
-    simulation.update_values()
 
-    for i in range(32):
-        print(simulation.curr_sim_date)
-        print(simulation.curr_state_constants[constant_data_types.OIL_DATA][constant_data_types.PUSD])
-        simulation.advance()
+    simulation.advance(to_date=datetime(year=2025, month=5, day=1))
+    print(simulation.curr_sim_date)
+    print(simulation.curr_state_constants[constant_data_types.OIL_DATA][constant_data_types.PUSD])
 
         #ctk.run_showroom()

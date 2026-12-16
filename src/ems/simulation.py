@@ -13,6 +13,7 @@ type update_func = Callable[[], float | int]
 class Simulator:
     def __init__(self, dataloader_instance: DataLoader):
         self.dataloader = dataloader_instance
+        self.max_acre_land = 29_700_000
         self.curr_sim_date: datetime = datetime(year=self.dataloader.start_date[time_type.YEAR], month=self.dataloader.start_date[time_type.MONTH], day=1)
         self.func_to_update: dict[simulation_data_types, update_func] = {
             simulation_data_types.SOLAR_OUTPUT: self.calc_solar_output,
@@ -32,18 +33,20 @@ class Simulator:
 
     @standardized_output
     def calc_solar_output(self) -> float: 
-        "Output in megawatt"
+        "Output in gigawatt per hour"
         # Precheck if data points exist, if not return 0
         if not self.data.get(simulation_data_types.SOLAR_FARMS) or not self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM]: return 0
-        return (325.000 * self.data[simulation_data_types.SOLAR_FARMS]) * (0.291 * self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM]) # type: ignore because check if data point is not none beforehand
+        return ((325_000 * self.data[simulation_data_types.SOLAR_FARMS]) * (0.291 * self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM])) / 1_000_000 # type: ignore because check if data point is not none beforehand
 
     @standardized_output
     def calc_wind_turbine_output(self) -> float: 
-        "Output in megawatt"
+        "Output in megaawatt per hour"
         # Precheck if data points exist, if not return 0
         if not self.data.get(simulation_data_types.WIND_TRUBINE_FARMS) or not self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG]: return 0
-        wind_on_tubine: float = self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG] * (100/10)**0.54 # type: ignore
-        return (7 * self.data[simulation_data_types.WIND_TRUBINE_FARMS]) * min(2.5, 0.0000434 * wind_on_tubine) # type: ignore because check beforehand
+        wind_on_tubine: float = self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG] * (100 / 10) ** 0.16 # type: ignore
+        if wind_on_tubine < 11.0 or wind_on_tubine > 90.0: return 0.0
+        
+        return ((7 * self.data[simulation_data_types.WIND_TRUBINE_FARMS]) * min(2.5, 2.5 * ((wind_on_tubine - 11.0) / (43.0 - 11.0)) ** 3)) / 1_000 # type: ignore because check beforehand
 
     def update_values(self) -> bool:
         for value_to_update, update_func in self.func_to_update.items():
