@@ -17,12 +17,14 @@ ctk.set_appearance_mode("System")  # Modes: "System" (standard), "Dark", "Light"
 ctk.set_default_color_theme("blue")  # Themes: "blue" (standard), "green", "dark-blue"
 
 class OutputFrame(ctk.CTkFrame):
-    def __init__(self, master, simulation, datatype, valueRange, steps):
+    def __init__(self, master, datatype, valueRange, steps):
         super().__init__(master)
-
-        self.simulation = simulation
-
-        self.grid_columnconfigure(0, weight=1)
+        self.dataloader = DataLoader(
+            start_date={time_type.YEAR: 2012, time_type.MONTH: 1},
+            end_date={time_type.YEAR: 2024, time_type.MONTH: 12}
+        )
+        self.dataloader.load_to_database()
+        self.simulation = Simulator(dataloader_instance=self.dataloader)
         
         self.datatype = datatype
         if datatype == "Solar":
@@ -35,6 +37,8 @@ class OutputFrame(ctk.CTkFrame):
             self.setpoint = simulation_data_types.SOLAR_FARMS
             self.getpoint = simulation_data_types.SOLAR_OUTPUT
 
+
+        self.grid_columnconfigure(0, weight=1)
 
         self.label_slider = ctk.CTkLabel(
             self, 
@@ -190,7 +194,7 @@ class App(ctk.CTk):
             sticky = "ew"
         )
 
-        self.solar_frame = OutputFrame(self, self.simulation, "Solar", 500, 1)
+        self.solar_frame = OutputFrame(self, "Solar", 500, 1)
         self.solar_frame.grid(
             row = 2,
             column = 0,
@@ -199,7 +203,7 @@ class App(ctk.CTk):
             sticky = "ew"
         )
 
-        self.wind_frame = OutputFrame(self, self.simulation, "Wind",  100000, 100)
+        self.wind_frame = OutputFrame(self, "Wind",  100000, 100)
         self.wind_frame.grid(
             row = 3,
             column = 0,
