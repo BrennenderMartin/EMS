@@ -10,6 +10,7 @@ from ems.data.data_config import (
 )
 
 import tkinter
+import humanize.i18n
 #import tkinter.messagebox
 import customtkinter as ctk
 from datetime import (
@@ -24,16 +25,17 @@ class OutputFrame(ctk.CTkFrame):
     def __init__(self, master, simulation, datatype, valueRange, steps):
         super().__init__(master)
         self.simulation = simulation
+        humanize.i18n.activate("de_DE")
         
         self.datatype = datatype
         if datatype == "Solar":
-            self.setpoint = simulation_data_types.SOLAR_FARMS
+            self.setpoint = simulation_data_types.HECTARE_FOR_SOLAR
             self.getpoint = simulation_data_types.SOLAR_OUTPUT
         elif datatype == "Wind":
-            self.setpoint = simulation_data_types.WIND_TRUBINE_FARMS
+            self.setpoint = simulation_data_types.HECTARE_FOR_WIND_TRUBINE
             self.getpoint = simulation_data_types.WIND_TURBINE_OUTPUT
         else:
-            self.setpoint = simulation_data_types.SOLAR_FARMS
+            self.setpoint = simulation_data_types.HECTARE_FOR_SOLAR
             self.getpoint = simulation_data_types.SOLAR_OUTPUT
 
 
@@ -41,7 +43,7 @@ class OutputFrame(ctk.CTkFrame):
 
         self.label_slider = ctk.CTkLabel(
             self, 
-            text=f"Choose the amount of {self.datatype} farms (0):"
+            text=f"Choose the space for {self.datatype}  (0 h):"
         )
         self.label_slider.grid(
             row = 1,
@@ -79,14 +81,14 @@ class OutputFrame(ctk.CTkFrame):
         )
 
         self.slider.set(0)
-        self.label_slider.configure(text=f"Choose the amount of {self.datatype} farms ({int(self.slider.get())}):")
+        self.label_slider.configure(text=f"Choose the space for {self.datatype} ({humanize.intword(int(self.slider.get()))} h):")
         self.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.getpoint))} GW")
 
 
     def getOutput(self, event=None):
         self.simulation.set_value(datapoint=self.setpoint, value=int(self.slider.get()))
         self.simulation.update_values()
-        self.label_slider.configure(text=f"Choose the amount of {self.datatype} farms ({int(self.slider.get())}):")
+        self.label_slider.configure(text=f"Choose the space for {self.datatype} ({humanize.intword(int(self.slider.get()))} h):")
         self.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.getpoint))} GW")
 
 
@@ -158,7 +160,7 @@ class EntryFrame(ctk.CTkFrame):
         year = self.year.get().strip()
         month = self.month.get().strip()
         amount = self.amount.get().strip()
-        self.simulation.set_value(datapoint=simulation_data_types.SOLAR_FARMS, value=int(amount))
+        self.simulation.set_value(datapoint=simulation_data_types.HECTARE_FOR_SOLAR, value=int(amount))
         self.simulation.advance(datetime(int(year), int(month), 1))
         
         if year and month and amount:
@@ -305,7 +307,7 @@ class App(ctk.CTk):
             sticky = "ew"
         )
 
-        self.solar_frame = OutputFrame(self, self.simulation, "Solar", 500, 1)
+        self.solar_frame = OutputFrame(self, self.simulation, "Solar", 27_000_000, 1)
         self.solar_frame.grid(
             row = 2,
             column = 0,
@@ -315,7 +317,7 @@ class App(ctk.CTk):
             sticky = "ew"
         )
 
-        self.wind_frame = OutputFrame(self, self.simulation, "Wind",  100000, 100)
+        self.wind_frame = OutputFrame(self, self.simulation, "Wind",  27_000_000, 1)
         self.wind_frame.grid(
             row = 3,
             column = 0, 
@@ -336,7 +338,7 @@ class App(ctk.CTk):
         self.header_frame.label_wind.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG], 1)} km/h")
 
         self.solar_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.solar_frame.getpoint))} GW")
-        self.wind_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.wind_frame.getpoint))} MW")
+        self.wind_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.wind_frame.getpoint))} GW")
 
 
     def advance(self, event=None):
@@ -349,7 +351,7 @@ class App(ctk.CTk):
         self.header_frame.label_wind.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG], 1)} km/h")
         
         self.solar_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.solar_frame.getpoint))} GW")
-        self.wind_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.wind_frame.getpoint))} MW")
+        self.wind_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.wind_frame.getpoint))} GW")
 
 
 

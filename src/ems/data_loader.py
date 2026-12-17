@@ -47,8 +47,8 @@ class DataLoader:
             extracted: dict[constant_data_types, dict[datetime, dict[constant_data_types, list[float]]]] = defaultdict(
                 lambda: defaultdict(lambda: defaultdict(list))
             )
-            for (data_type, path, time_format, sep), dataset in csv_field_config.items():
-                for csv_dataset, field_data in dataset.items():
+            for (data_type, path), dataset in csv_field_config.items():
+                for (csv_dataset, time_format, sep), field_data in dataset.items():
                     data: DataFrame = read_csv(f"{path}/{csv_dataset}", sep=sep)
                     data[field_data[constant_data_types.DATE]] = to_datetime(data[field_data[constant_data_types.DATE]], format=time_format)
 
@@ -61,6 +61,7 @@ class DataLoader:
                     match data_type:
                         case constant_data_types.WEATHER_DATA:
                             for weather_data_type in [constant_data_types.SSUM, constant_data_types.TAVG, constant_data_types.WAVG]:
+                                if not field_data.get(weather_data_type): continue
                                 values = sel_rows[field_data[weather_data_type]].astype(str).str.replace(",", ".", regex=False)
                                 extracted[data_type][curr_date][weather_data_type].append(round(to_numeric(values, errors="coerce").mean(), 2))
                         case constant_data_types.OIL_DATA:
