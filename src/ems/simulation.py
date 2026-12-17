@@ -20,7 +20,7 @@ class Simulator:
             simulation_data_types.WIND_TURBINE_OUTPUT: self.calc_wind_turbine_output
         }
 
-        self.curr_state_constants: dict[constant_data_types, dict[constant_data_types, float | None]] = self.dataloader.get_data_for_date(self.curr_sim_date)
+        self.curr_state_constants: dict[constant_data_types, dict[constant_data_types, float]] = self.dataloader.get_data_for_date(self.curr_sim_date)
         self.data: dict[simulation_data_types, float | int] = {}
 
     def set_value(self, datapoint: simulation_data_types, value: int | float) -> bool:

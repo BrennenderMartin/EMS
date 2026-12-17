@@ -87,7 +87,7 @@ class DataLoader:
         print(f"finished with {stats_count} rows used")
         return True
 
-    def get_data_for_date(self, date: datetime) -> dict[constant_data_types, dict[constant_data_types, float | None]]:
+    def get_data_for_date(self, date: datetime) -> dict[constant_data_types, dict[constant_data_types, float]]:
         this_oil_data, this_weather_data = get_oil_entry({time_type.YEAR: date.year, time_type.MONTH: date.month}), get_weather_entry({time_type.YEAR: date.year, time_type.MONTH: date.month})
         next_date = date + relativedelta(months=1)
         next_oil_data, next_weather_data = get_oil_entry({time_type.YEAR: next_date.year, time_type.MONTH: next_date.month}), get_weather_entry({time_type.YEAR: next_date.year, time_type.MONTH: next_date.month})
