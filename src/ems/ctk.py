@@ -80,14 +80,14 @@ class OutputFrame(ctk.CTkFrame):
 
         self.slider.set(0)
         self.label_slider.configure(text=f"Choose the amount of {self.datatype} farms ({int(self.slider.get())}):")
-        self.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.getpoint))} MW")
+        self.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.getpoint))} GW")
 
 
     def getOutput(self, event=None):
         self.simulation.set_value(datapoint=self.setpoint, value=int(self.slider.get()))
         self.simulation.update_values()
         self.label_slider.configure(text=f"Choose the amount of {self.datatype} farms ({int(self.slider.get())}):")
-        self.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.getpoint))} MW")
+        self.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.getpoint))} GW")
 
 
 
@@ -328,40 +328,27 @@ class App(ctk.CTk):
     def retreat(self, event=None):
         self.simulation.advance(self.simulation.curr_sim_date - timedelta(1))
         self.header_frame.label.configure(text=f"{self.simulation.curr_sim_date.strftime(r"%d. %B %Y")}")
-        try:
-            self.header_frame.label_temp.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.TAVG], 1)} °C") # type: ignore
 
-            self.header_frame.label_sun.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM], 1)} h") # type: ignore
+        self.header_frame.label_temp.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.TAVG], 1)} °C")
 
-            self.header_frame.label_wind.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG], 1)} km/h") # type: ignore
-        except TypeError:
-            self.header_frame.label_temp.configure(text=f"{self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.TAVG]} °C")
-            
-            self.header_frame.label_sun.configure(text=f"{self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM]} h")
+        self.header_frame.label_sun.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM], 1)} h")
 
-            self.header_frame.label_wind.configure(text=f"{self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG]} km/h")
+        self.header_frame.label_wind.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG], 1)} km/h")
 
-        self.solar_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.solar_frame.getpoint))} MW")
+        self.solar_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.solar_frame.getpoint))} GW")
         self.wind_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.wind_frame.getpoint))} MW")
 
 
     def advance(self, event=None):
         self.simulation.advance()
         self.header_frame.label.configure(text=f"{self.simulation.curr_sim_date.strftime(r"%d. %B %Y")}")
-        try:
-            self.header_frame.label_temp.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.TAVG], 1)} °C")
+        self.header_frame.label_temp.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.TAVG], 1)} °C")
 
-            self.header_frame.label_sun.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM], 1)} h") # type: ignore
+        self.header_frame.label_sun.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM], 1)} h")
 
-            self.header_frame.label_wind.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG], 1)} km/h") # type: ignore
-        except TypeError:
-            self.header_frame.label_temp.configure(text=f"{self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.TAVG]} °C")
-            
-            self.header_frame.label_sun.configure(text=f"{self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM]} h")
-
-            self.header_frame.label_wind.configure(text=f"{self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG]} km/h")
+        self.header_frame.label_wind.configure(text=f"{round(self.simulation.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.WAVG], 1)} km/h")
         
-        self.solar_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.solar_frame.getpoint))} MW")
+        self.solar_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.solar_frame.getpoint))} GW")
         self.wind_frame.label.configure(text=f"{round(self.simulation.get_data_value(datapoint=self.wind_frame.getpoint))} MW")
 
 
