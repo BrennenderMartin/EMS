@@ -7,6 +7,8 @@ class time_type(Enum):
 class constant_data_types(Enum):
     OIL_DATA = "oil_data"
     WEATHER_DATA = "weather_data"
+    ELECTRICITY_USAGE = "electricity usage"
+
 
     # STANDART TYPES
     DATE = "date"
@@ -16,8 +18,9 @@ class constant_data_types(Enum):
     SSUM = "ssum" # sun hours 
     WAVG = "wavg" # average wind
     PUSD = "pusd" # oil price in usd
+    PUSAGE = "pusage"
 
-    
+
 class simulation_data_types(Enum):
     "The type of each possible data point in simulation"
     SOLAR_OUTPUT = "solar output"
@@ -52,5 +55,8 @@ csv_field_config: dict[tuple[constant_data_types, str], dict[tuple[str, str, str
     (constant_data_types.OIL_DATA, "./src/ems/data/oil-prices"): {
         ("brent-daily.csv", r"%Y-%m-%d", ","): {constant_data_types.DATE: "Date", constant_data_types.PUSD: "Price"},
         ("wti-daily.csv", r"%Y-%m-%d", ","): {constant_data_types.DATE: "Date", constant_data_types.PUSD: "Price"}
+    },
+    (constant_data_types.ELECTRICITY_USAGE, "./src/ems/data/electricityUsage"): {
+        ("Stromverbrauch_2015-2024.csv", r"%d.%m.%Y", ";"): {constant_data_types.DATE: "Datum von", constant_data_types.PUSAGE: "Netzlast [TWh]"}
     }
 }

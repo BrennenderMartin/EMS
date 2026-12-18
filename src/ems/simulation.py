@@ -55,7 +55,7 @@ class Simulator:
         return ((2_150 * self.data[simulation_data_types.HECTARE_FOR_SOLAR]) * (0.291 * self.curr_state_constants[constant_data_types.WEATHER_DATA][constant_data_types.SSUM])) / 1_000_000 # type: ignore because check if data point is not none beforehand
 
     def calc_money(self) -> int:
-
+        return 0
 
     @standardized_output
     def calc_wind_turbine_output(self) -> float: 

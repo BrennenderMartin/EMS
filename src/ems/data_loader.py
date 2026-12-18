@@ -2,12 +2,15 @@ from collections import defaultdict
 from ems.database.crud import (
     add_oil_entry,
     add_weather_entry,
+    add_electricity_usage_entry,
 
     get_oil_entry,
     get_weather_entry,
+    get_electricity_usage,
 
     oil_entry_exists,
-    weather_entry_exists
+    weather_entry_exists,
+    electricity_usage_entry_exists
 )
 from pandas import (
     DataFrame,
@@ -42,7 +45,8 @@ class DataLoader:
             #! Better readability
             # check if already exists, if yes, advance date and skip
             if (oil_entry_exists(timestamp={time_type.YEAR:curr_date.year, time_type.MONTH:curr_date.month}) and
-                weather_entry_exists(timestamp={time_type.YEAR:curr_date.year, time_type.MONTH:curr_date.month})): curr_date = curr_date + relativedelta(months=1); continue
+                weather_entry_exists(timestamp={time_type.YEAR:curr_date.year, time_type.MONTH:curr_date.month}) and
+                electricity_usage_entry_exists(timestamp={time_type.YEAR:curr_date.year, time_type.MONTH:curr_date.month})): curr_date = curr_date + relativedelta(months=1); continue
             
             extracted: dict[constant_data_types, dict[datetime, dict[constant_data_types, list[float]]]] = defaultdict(
                 lambda: defaultdict(lambda: defaultdict(list))
@@ -67,6 +71,9 @@ class DataLoader:
                         case constant_data_types.OIL_DATA:
                             extracted[data_type][curr_date][constant_data_types.PUSD].append(round(sel_rows[field_data[constant_data_types.PUSD]].mean(), 2))
 
+                        case constant_data_types.ELECTRICITY_USAGE:
+                            extracted[data_type][curr_date][constant_data_types.PUSAGE].append(round(sel_rows[field_data[constant_data_types.PUSAGE]].mean(), 2))
+
                         case _: pass
 
                 match data_type:
@@ -81,6 +88,11 @@ class DataLoader:
                         add_oil_entry(
                             timestamp={time_type.YEAR: curr_date.year, time_type.MONTH: curr_date.month},
                             pUSD=round(Series(extracted[constant_data_types.OIL_DATA][curr_date][constant_data_types.PUSD]).mean(), 2)
+                        )
+                    case constant_data_types.ELECTRICITY_USAGE:
+                        add_electricity_usage_entry(
+                            timestamp={time_type.YEAR: curr_date.year, time_type.MONTH: curr_date.month},
+                            pusage=round(Series(extracted[constant_data_types.ELECTRICITY_USAGE][curr_date][constant_data_types.PUSAGE]).mean(), 2)
                         )
                     case _: pass
 
